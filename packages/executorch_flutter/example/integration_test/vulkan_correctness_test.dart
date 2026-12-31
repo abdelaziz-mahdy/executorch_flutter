@@ -202,6 +202,10 @@ _Comparison _compare(Float32List reference, Float32List test) {
 ///    NaN across whole tensors, or wrong argmax with diffs of 4.27 and 50.12
 ///    (pytorch/executorch#17299). Cosine similarity and argmax agreement both
 ///    collapse under it while staying pinned near 1.0 under FP16 rounding.
+///  - The cosine limit leaves room for ExecuTorch 1.7.0, whose Vulkan runtime
+///    rounds more in FP16: over 40 noise inputs MobileNet's lowest cosine went
+///    from 0.9995 to 0.9976. The same model exported in FP32 still matches
+///    XNNPACK exactly, so this is precision, not a wrong result.
 void _assertOutputsMatch(
   String label,
   int load,
@@ -232,7 +236,7 @@ void _assertOutputsMatch(
     );
     expect(
       cmp.cosine,
-      greaterThan(0.999),
+      greaterThan(0.995),
       reason:
           '$label load $load output[$i]: cosine similarity ${cmp.cosine} — '
           'the tensors disagree in shape, not just precision',
