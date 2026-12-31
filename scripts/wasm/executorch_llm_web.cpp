@@ -10,6 +10,7 @@
 // Built into executorch_llm.{js,wasm} by scripts/build_wasm_in_container.sh and
 // used only from web/js/executorch_llm_worker.js.
 
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <memory>
@@ -154,6 +155,11 @@ class WebLLMRunner {
           metadata.error());
     }
     metadata_ = metadata.get();
+    // As TextLLMRunner: only ring-only caches recycle the positions of earlier
+    // tokens. Models without the metadata are inferred from their lengths.
+    is_ring_only_ = metadata_.count(el::kIsRingOnly)
+        ? metadata_.at(el::kIsRingOnly) != 0
+        : metadata_.at(el::kMaxSeqLen) < metadata_.at(el::kMaxContextLen);
     if (!metadata_.at(el::kUseKVCache)) {
       return result_error(
           "Only KV-cache exports are supported on web", Error::NotSupported);
@@ -176,12 +182,17 @@ class WebLLMRunner {
 
     // Same prefill choice as the native runner: parallel when forward accepts
     // more than one token, one token at a time otherwise.
+    // Chunks are capped to what forward accepts, which may be less than
+    // get_max_seq_len.
     bool parallel_prefill = false;
+    int64_t max_prefill_chunk = metadata_.at(el::kMaxSeqLen);
     auto meta = module_->method_meta(el::kForwardMethod);
     if (meta.ok() && meta->num_inputs() > 0) {
       auto in0 = meta->input_tensor_meta(0);
       if (in0.ok() && in0->sizes().size() >= 2 && in0->sizes()[1] > 1) {
         parallel_prefill = true;
+        max_prefill_chunk =
+            std::min<int64_t>(max_prefill_chunk, in0->sizes()[1]);
       }
     }
 
@@ -196,7 +207,7 @@ class WebLLMRunner {
         decoder_.get(),
         /*use_kv_cache=*/true,
         parallel_prefill,
-        metadata_.at(el::kMaxSeqLen));
+        max_prefill_chunk);
 
     Error err = prefiller_->load();
     if (err != Error::Ok) {
@@ -253,9 +264,8 @@ class WebLLMRunner {
       return result_error("The prompt has no tokens", Error::InvalidArgument);
     }
 
-    const int64_t max_seq_len = metadata_.at(el::kMaxSeqLen);
     const int64_t max_context_len = metadata_.at(el::kMaxContextLen);
-    if (max_seq_len >= max_context_len) {
+    if (!is_ring_only_) {
       if (pos_ + num_prompt_tokens >= max_context_len) {
         return result_error(
             "The conversation no longer fits the model's context; reset it",
@@ -282,7 +292,6 @@ class WebLLMRunner {
       return result_error("Call start() first", Error::InvalidState);
     }
     started_ = false;
-    const int64_t max_seq_len = metadata_.at(el::kMaxSeqLen);
     const int64_t max_context_len = metadata_.at(el::kMaxContextLen);
 
     auto prefilled = prefiller_->prefill(prompt_tokens_, pos_);
@@ -296,7 +305,7 @@ class WebLLMRunner {
     el::GenerationConfig config;
     config.max_new_tokens = max_new_tokens_;
     config.seq_len = seq_len_;
-    const int64_t occupied = max_seq_len < max_context_len ? 0 : pos_;
+    const int64_t occupied = is_ring_only_ ? 0 : pos_;
     remaining_ = config.resolve_max_new_tokens(max_context_len, occupied);
     if (remaining_ <= 0) {
       return result_error(
@@ -416,6 +425,7 @@ class WebLLMRunner {
   std::unordered_map<std::string, int64_t> metadata_;
   std::unordered_set<uint64_t> eos_ids_;
 
+  bool is_ring_only_ = false;
   int64_t pos_ = 0;
   int64_t generation_start_pos_ = 0;
   uint64_t cur_token_ = 0;

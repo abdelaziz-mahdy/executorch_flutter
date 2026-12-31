@@ -193,6 +193,9 @@ cd "${BUILD_DIR}"
 # own exceptions in normal operation (an HF tokenizer.json parse failure falls
 # back to the next tokenizer type, optional JSON keys are probed with
 # try/catch), so without it most tokenizers fail to load.
+# XNNPACK_ENABLE_WASMRELAXEDSIMDFP16 stays off: a module compiled with -mfp16
+# contains half-precision opcodes, and a browser without that proposal rejects
+# the whole module.
 # Native builds: emsdk_env.sh puts emsdk's own Python first on PATH, and it has
 # no torch/torchgen. Set PYTHON_EXECUTABLE to a Python that has them, or codegen
 # fails (and an empty torchgen path turns its source glob into "/*.py").

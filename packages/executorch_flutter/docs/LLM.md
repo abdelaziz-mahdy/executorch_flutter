@@ -49,18 +49,18 @@ tap and chats with it: multi-turn, stop, reset, generation settings, and a
 Ready-made exports of [Qwen3 0.6B](https://huggingface.co/Qwen/Qwen3-0.6B)
 (Apache 2.0) are published on the models repo's release for each ExecuTorch
 version, and listed with sizes and SHA-256 hashes in
-[`<version>/llms.json`](https://github.com/abdelaziz-mahdy/executorch_flutter_models/blob/main/1.6.0/llms.json).
-For ExecuTorch 1.6.0:
+[`<version>/llms.json`](https://github.com/abdelaziz-mahdy/executorch_flutter_models/blob/main/1.7.0/llms.json).
+For ExecuTorch 1.7.0:
 
 | File | Backend | Size |
 |------|---------|-----:|
-| [`qwen3_0.6b_xnnpack.pte`](https://github.com/abdelaziz-mahdy/executorch_flutter_models/releases/download/v1.6.0/qwen3_0.6b_xnnpack.pte) | XNNPACK (CPU, every platform including web) | 470 MB |
-| [`qwen3_0.6b_mlx.pte`](https://github.com/abdelaziz-mahdy/executorch_flutter_models/releases/download/v1.6.0/qwen3_0.6b_mlx.pte) | MLX (Apple-Silicon GPU, macOS) | 617 MB |
-| [`qwen3_0.6b_tokenizer.json`](https://github.com/abdelaziz-mahdy/executorch_flutter_models/releases/download/v1.6.0/qwen3_0.6b_tokenizer.json) | both | 11 MB |
-| [`mlx.metallib`](https://github.com/abdelaziz-mahdy/executorch_flutter_models/releases/download/v1.6.0/mlx.metallib) | MLX only (§3) | 1.4 MB |
+| [`qwen3_0.6b_xnnpack.pte`](https://github.com/abdelaziz-mahdy/executorch_flutter_models/releases/download/v1.7.0/qwen3_0.6b_xnnpack.pte) | XNNPACK (CPU, every platform including web) | 470 MB |
+| [`qwen3_0.6b_mlx.pte`](https://github.com/abdelaziz-mahdy/executorch_flutter_models/releases/download/v1.7.0/qwen3_0.6b_mlx.pte) | MLX (Apple-Silicon GPU, macOS) | 617 MB |
+| [`qwen3_0.6b_tokenizer.json`](https://github.com/abdelaziz-mahdy/executorch_flutter_models/releases/download/v1.7.0/qwen3_0.6b_tokenizer.json) | both | 11 MB |
+| [`mlx.metallib`](https://github.com/abdelaziz-mahdy/executorch_flutter_models/releases/download/v1.7.0/mlx.metallib) | MLX only (§3) | 3.6 MB |
 
 The license text ships next to them as
-[`Qwen3-LICENSE`](https://github.com/abdelaziz-mahdy/executorch_flutter_models/releases/download/v1.6.0/Qwen3-LICENSE).
+[`Qwen3-LICENSE`](https://github.com/abdelaziz-mahdy/executorch_flutter_models/releases/download/v1.7.0/Qwen3-LICENSE).
 An export only runs on the ExecuTorch version it was exported for, so take the
 files from the release that matches `executorchVersion`.
 
