@@ -1,3 +1,17 @@
+## 0.10.0
+
+### Changed
+
+- Upgraded to ExecuTorch 1.7.0, including the WebAssembly runtime used on Web.
+  Re-export models with ExecuTorch 1.7.0. See the core package's changelog.
+
+### Fixed
+
+- `ExecuTorchLLM`: long prompts no longer fail on models that accept only part
+  of their context at once, and models that mix sliding-window and full
+  attention stop at the context limit, on every platform including Web. See the
+  core package's changelog.
+
 ## 0.9.1
 
 ### Added

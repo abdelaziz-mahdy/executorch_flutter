@@ -1,3 +1,23 @@
+## 0.10.0
+
+### Changed
+
+- Upgraded to ExecuTorch 1.7.0. Re-export models with ExecuTorch 1.7.0. Inputs
+  that are larger than the size a model was exported for, or laid out in an
+  incompatible way, now fail with an error on every dimension, and integer
+  floor division and modulo of negative numbers now round as in Python.
+- Half-precision (FP16) models on Vulkan give slightly different outputs than
+  with 1.6.0, because ExecuTorch now rounds more in FP16 there. In our tests on
+  photos, MobileNet's top prediction agreed with the CPU about as often as before.
+
+### Fixed
+
+- `ExecuTorchLLM`: a prompt no longer fails to prefill when the model's
+  `forward` accepts fewer tokens at once than its `get_max_seq_len`. It is now
+  split into chunks that fit.
+- `ExecuTorchLLM`: models that mix sliding-window and full attention, and say so
+  in their metadata, now stop at the context limit instead of writing past it.
+
 ## 0.9.1
 
 ### Added
