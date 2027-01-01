@@ -1,0 +1,75 @@
+{
+  "version": "1.7.0",
+  "llms": [
+    {
+      "displayName": "Qwen3 0.6B",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen3-0.6B",
+      "chatFormat": {
+        "id": "chatml-qwen3",
+        "label": "ChatML (Qwen3)",
+        "user": "<|im_start|>user\n{text}<|im_end|>\n",
+        "assistant": "<|im_start|>assistant\n{text}<|im_end|>\n",
+        "generationPrompt": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "stop": [
+          "<|im_end|>",
+          "<|endoftext|>"
+        ]
+      },
+      "id": "qwen3-0.6b-xnnpack",
+      "backend": "xnnpack",
+      "files": {
+        "model": {
+          "name": "qwen3_0.6b_xnnpack.pte",
+          "url": "https://github.com/abdelaziz-mahdy/executorch_flutter_models/releases/download/v1.7.0/qwen3_0.6b_xnnpack.pte",
+          "size": 492436480,
+          "sha256": "07a64fd9cb2c2224085e8ffbc29506f4682ccfa0f293a3d8a09380a915ddd72e"
+        },
+        "tokenizer": {
+          "name": "qwen3_0.6b_tokenizer.json",
+          "url": "https://github.com/abdelaziz-mahdy/executorch_flutter_models/releases/download/v1.7.0/qwen3_0.6b_tokenizer.json",
+          "size": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        }
+      }
+    },
+    {
+      "displayName": "Qwen3 0.6B",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen3-0.6B",
+      "chatFormat": {
+        "id": "chatml-qwen3",
+        "label": "ChatML (Qwen3)",
+        "user": "<|im_start|>user\n{text}<|im_end|>\n",
+        "assistant": "<|im_start|>assistant\n{text}<|im_end|>\n",
+        "generationPrompt": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "stop": [
+          "<|im_end|>",
+          "<|endoftext|>"
+        ]
+      },
+      "id": "qwen3-0.6b-mlx",
+      "backend": "mlx",
+      "files": {
+        "model": {
+          "name": "qwen3_0.6b_mlx.pte",
+          "url": "https://github.com/abdelaziz-mahdy/executorch_flutter_models/releases/download/v1.7.0/qwen3_0.6b_mlx.pte",
+          "size": 646818944,
+          "sha256": "0fb75c30ce83d1d2ac4157172983b6a15c3c8caafd28deaa7cfc318188ecf993"
+        },
+        "tokenizer": {
+          "name": "qwen3_0.6b_tokenizer.json",
+          "url": "https://github.com/abdelaziz-mahdy/executorch_flutter_models/releases/download/v1.7.0/qwen3_0.6b_tokenizer.json",
+          "size": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        },
+        "metallib": {
+          "name": "mlx.metallib",
+          "url": "https://github.com/abdelaziz-mahdy/executorch_flutter_models/releases/download/v1.7.0/mlx.metallib",
+          "size": 3786384,
+          "sha256": "00803e44cd4d411ad753658eab0d049e8c02e0990c2ae40cdcc977e8f79c4056"
+        }
+      }
+    }
+  ]
+}
