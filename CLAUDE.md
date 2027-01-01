@@ -355,7 +355,7 @@ Step 3: executorch_flutter repo (two packages — update both)
   **not** assume the suffix is always `.1`; it climbs with every prebuilt re-release of the
   same ExecuTorch version)
 - `packages/executorch_dart/pubspec.yaml` and `packages/executorch_flutter/pubspec.yaml` →
-  `version:` (both packages currently release together at `0.10.0`)
+  `version:` (both packages currently release together at `0.10.1`)
 
 ## Key APIs
 
