@@ -9,6 +9,7 @@ class PoseDetectionRenderer extends StatefulWidget {
     super.key,
     required this.input,
     required this.result,
+    this.letterboxSize,
     this.showKeypoints = true,
     this.showSkeleton = true,
     this.keypointRadius = 4.0,
@@ -18,6 +19,11 @@ class PoseDetectionRenderer extends StatefulWidget {
 
   final ModelInput input;
   final PoseDetectionResult? result;
+
+  /// Size of the model's input if the image was letterboxed into it (YOLO), or
+  /// null if the image was stretched to fill it.
+  final Size? letterboxSize;
+
   final bool showKeypoints;
   final bool showSkeleton;
   final double keypointRadius;
@@ -61,6 +67,7 @@ class _PoseDetectionRendererState extends State<PoseDetectionRenderer> {
     return ImageWithPoses(
       image: imageWidget,
       poses: widget.result!.poses,
+      letterboxSize: widget.letterboxSize,
       imageFit: BoxFit.contain,
       showKeypoints: widget.showKeypoints,
       showSkeleton: widget.showSkeleton,

@@ -80,6 +80,7 @@ class YoloPoseModelDefinition
     return PoseDetectionRenderer(
       input: input,
       result: result,
+      letterboxSize: Size.square(inputSize.toDouble()),
       showKeypoints: settings.showKeypoints,
       showSkeleton: settings.showSkeleton,
       confidenceThreshold: settings.confidenceThreshold,

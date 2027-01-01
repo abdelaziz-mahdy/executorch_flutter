@@ -18,6 +18,10 @@ class ImageWithPoses extends StatefulWidget {
   /// The list of detected poses to be displayed on the image.
   final List<DetectedPose> poses;
 
+  /// Size of the model's input if the image was letterboxed into it (YOLO), or
+  /// null if the image was stretched to fill it.
+  final Size? letterboxSize;
+
   /// The fit for the image within its container.
   final BoxFit imageFit;
 
@@ -41,6 +45,7 @@ class ImageWithPoses extends StatefulWidget {
     super.key,
     required this.image,
     required this.poses,
+    this.letterboxSize,
     this.imageFit = BoxFit.contain,
     this.showKeypoints = true,
     this.showSkeleton = true,
@@ -146,6 +151,7 @@ class _ImageWithPosesState extends State<ImageWithPoses>
                       imageHeight: snapshot.data!.height.toDouble(),
                       renderWidth: imageSize!.width,
                       renderHeight: imageSize!.height,
+                      letterboxSize: widget.letterboxSize,
                       showKeypoints: widget.showKeypoints,
                       showSkeleton: widget.showSkeleton,
                       keypointRadius: widget.keypointRadius,

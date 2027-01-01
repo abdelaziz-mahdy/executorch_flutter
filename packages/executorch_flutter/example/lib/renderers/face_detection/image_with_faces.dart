@@ -18,6 +18,10 @@ class ImageWithFaces extends StatefulWidget {
   /// The list of detected faces to be displayed on the image.
   final List<DetectedFace> faces;
 
+  /// Size of the model's input if the image was letterboxed into it (YOLO), or
+  /// null if the image was stretched to fill it.
+  final Size? letterboxSize;
+
   /// The fit for the image within its container.
   final BoxFit imageFit;
 
@@ -47,6 +51,7 @@ class ImageWithFaces extends StatefulWidget {
     super.key,
     required this.image,
     required this.faces,
+    this.letterboxSize,
     this.imageFit = BoxFit.contain,
     this.showBoundingBox = true,
     this.showLandmarks = true,
@@ -158,6 +163,7 @@ class _ImageWithFacesState extends State<ImageWithFaces>
                       imageHeight: snapshot.data!.height.toDouble(),
                       renderWidth: imageSize!.width,
                       renderHeight: imageSize!.height,
+                      letterboxSize: widget.letterboxSize,
                       showBoundingBox: widget.showBoundingBox,
                       showLandmarks: widget.showLandmarks,
                       boxColor: widget.boxColor,

@@ -9,6 +9,7 @@ class FaceDetectionRenderer extends StatefulWidget {
     super.key,
     required this.input,
     required this.result,
+    this.letterboxSize,
     this.showBoundingBox = true,
     this.showLandmarks = true,
     this.boxColor = Colors.green,
@@ -19,6 +20,11 @@ class FaceDetectionRenderer extends StatefulWidget {
 
   final ModelInput input;
   final FaceDetectionResult? result;
+
+  /// Size of the model's input if the image was letterboxed into it (YOLO), or
+  /// null if the image was stretched to fill it.
+  final Size? letterboxSize;
+
   final bool showBoundingBox;
   final bool showLandmarks;
   final Color boxColor;
@@ -63,6 +69,7 @@ class _FaceDetectionRendererState extends State<FaceDetectionRenderer> {
     return ImageWithFaces(
       image: imageWidget,
       faces: widget.result!.faces,
+      letterboxSize: widget.letterboxSize,
       imageFit: BoxFit.contain,
       showBoundingBox: widget.showBoundingBox,
       showLandmarks: widget.showLandmarks,
