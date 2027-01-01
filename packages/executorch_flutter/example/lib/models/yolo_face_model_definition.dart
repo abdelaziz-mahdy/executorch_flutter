@@ -80,6 +80,7 @@ class YoloFaceModelDefinition
     return FaceDetectionRenderer(
       input: input,
       result: result,
+      letterboxSize: Size.square(inputSize.toDouble()),
       showBoundingBox: settings.showBoundingBox,
       showLandmarks: settings.showLandmarks,
     );

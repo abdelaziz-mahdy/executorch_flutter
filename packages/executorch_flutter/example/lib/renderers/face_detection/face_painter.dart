@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../models/face_result.dart';
 import '../../processors/yolo_processor.dart' show BoundingBox;
+import '../letterbox.dart';
 
 /// CustomPainter for drawing face detection results on an image
 class FacePainter extends CustomPainter {
@@ -10,6 +11,7 @@ class FacePainter extends CustomPainter {
     required this.imageHeight,
     required this.renderWidth,
     required this.renderHeight,
+    this.letterboxSize,
     this.showBoundingBox = true,
     this.showLandmarks = true,
     this.boxColor = Colors.green,
@@ -28,6 +30,11 @@ class FacePainter extends CustomPainter {
   final double imageHeight;
   final double renderWidth;
   final double renderHeight;
+
+  /// Size of the model's input if the image was letterboxed into it (YOLO), or
+  /// null if the image was stretched to fill it.
+  final Size? letterboxSize;
+
   final bool showBoundingBox;
   final bool showLandmarks;
   final Color boxColor;
@@ -61,15 +68,23 @@ class FacePainter extends CustomPainter {
       offsetX = (renderWidth - scaledWidth) / 2;
     }
 
+    final letterbox = letterboxSize == null
+        ? null
+        : Letterbox(
+            imageSize: Size(imageWidth, imageHeight),
+            inputSize: letterboxSize!,
+          );
+
     // Draw each face
     for (final face in faces) {
-      _drawFace(canvas, face, scale, offsetX, offsetY);
+      _drawFace(canvas, face, letterbox, scale, offsetX, offsetY);
     }
   }
 
   void _drawFace(
     Canvas canvas,
     DetectedFace face,
+    Letterbox? letterbox,
     double scale,
     double offsetX,
     double offsetY,
@@ -80,6 +95,7 @@ class FacePainter extends CustomPainter {
         canvas,
         face.boundingBox,
         face.confidence,
+        letterbox,
         scale,
         offsetX,
         offsetY,
@@ -89,7 +105,7 @@ class FacePainter extends CustomPainter {
     // Draw landmarks
     if (showLandmarks) {
       for (final landmark in face.landmarks) {
-        _drawLandmark(canvas, landmark, scale, offsetX, offsetY);
+        _drawLandmark(canvas, landmark, letterbox, scale, offsetX, offsetY);
       }
     }
   }
@@ -98,15 +114,18 @@ class FacePainter extends CustomPainter {
     Canvas canvas,
     BoundingBox box,
     double confidence,
+    Letterbox? letterbox,
     double scale,
     double offsetX,
     double offsetY,
   ) {
     // Convert normalized coords to render space
-    final left = offsetX + box.x * imageWidth * scale;
-    final top = offsetY + box.y * imageHeight * scale;
-    final width = box.width * imageWidth * scale;
-    final height = box.height * imageHeight * scale;
+    final inputRect = Rect.fromLTWH(box.x, box.y, box.width, box.height);
+    final onImage = letterbox?.toImage(inputRect) ?? inputRect;
+    final left = offsetX + onImage.left * imageWidth * scale;
+    final top = offsetY + onImage.top * imageHeight * scale;
+    final width = onImage.width * imageWidth * scale;
+    final height = onImage.height * imageHeight * scale;
 
     final rect = Rect.fromLTWH(left, top, width, height);
 
@@ -150,13 +169,16 @@ class FacePainter extends CustomPainter {
   void _drawLandmark(
     Canvas canvas,
     FaceLandmark landmark,
+    Letterbox? letterbox,
     double scale,
     double offsetX,
     double offsetY,
   ) {
     // Convert normalized coords to render space
-    final x = offsetX + landmark.x * imageWidth * scale;
-    final y = offsetY + landmark.y * imageHeight * scale;
+    final point = Offset(landmark.x, landmark.y) & Size.zero;
+    final onImage = letterbox?.toImage(point) ?? point;
+    final x = offsetX + onImage.left * imageWidth * scale;
+    final y = offsetY + onImage.top * imageHeight * scale;
     final pos = Offset(x, y);
 
     // Draw filled circle with landmark color
@@ -178,6 +200,7 @@ class FacePainter extends CustomPainter {
   @override
   bool shouldRepaint(FacePainter oldDelegate) {
     return faces != oldDelegate.faces ||
+        letterboxSize != oldDelegate.letterboxSize ||
         showBoundingBox != oldDelegate.showBoundingBox ||
         showLandmarks != oldDelegate.showLandmarks;
   }

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../models/pose_result.dart';
+import '../letterbox.dart';
 
 /// CustomPainter for drawing pose skeletons on an image
 class PosePainter extends CustomPainter {
@@ -9,6 +10,7 @@ class PosePainter extends CustomPainter {
     required this.imageHeight,
     required this.renderWidth,
     required this.renderHeight,
+    this.letterboxSize,
     this.showKeypoints = true,
     this.showSkeleton = true,
     this.keypointRadius = 4.0,
@@ -21,6 +23,11 @@ class PosePainter extends CustomPainter {
   final double imageHeight;
   final double renderWidth;
   final double renderHeight;
+
+  /// Size of the model's input if the image was letterboxed into it (YOLO), or
+  /// null if the image was stretched to fill it.
+  final Size? letterboxSize;
+
   final bool showKeypoints;
   final bool showSkeleton;
   final double keypointRadius;
@@ -52,15 +59,23 @@ class PosePainter extends CustomPainter {
       offsetX = (renderWidth - scaledWidth) / 2;
     }
 
+    final letterbox = letterboxSize == null
+        ? null
+        : Letterbox(
+            imageSize: Size(imageWidth, imageHeight),
+            inputSize: letterboxSize!,
+          );
+
     // Draw each pose
     for (final pose in poses) {
-      _drawPose(canvas, pose, scale, offsetX, offsetY);
+      _drawPose(canvas, pose, letterbox, scale, offsetX, offsetY);
     }
   }
 
   void _drawPose(
     Canvas canvas,
     DetectedPose pose,
+    Letterbox? letterbox,
     double scale,
     double offsetX,
     double offsetY,
@@ -71,8 +86,10 @@ class PosePainter extends CustomPainter {
     for (final keypoint in pose.keypoints) {
       if (keypoint.confidence >= confidenceThreshold) {
         // Convert normalized coords to render space
-        final x = offsetX + keypoint.x * imageWidth * scale;
-        final y = offsetY + keypoint.y * imageHeight * scale;
+        final point = Offset(keypoint.x, keypoint.y) & Size.zero;
+        final onImage = letterbox?.toImage(point) ?? point;
+        final x = offsetX + onImage.left * imageWidth * scale;
+        final y = offsetY + onImage.top * imageHeight * scale;
         keypointPositions[keypoint.type] = Offset(x, y);
       }
     }
@@ -128,6 +145,7 @@ class PosePainter extends CustomPainter {
   @override
   bool shouldRepaint(PosePainter oldDelegate) {
     return poses != oldDelegate.poses ||
+        letterboxSize != oldDelegate.letterboxSize ||
         showKeypoints != oldDelegate.showKeypoints ||
         showSkeleton != oldDelegate.showSkeleton ||
         confidenceThreshold != oldDelegate.confidenceThreshold;

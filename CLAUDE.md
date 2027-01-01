@@ -28,14 +28,14 @@ cd packages/executorch_dart && dart run ffigen
 **executorch_flutter** is a Flutter plugin package that provides on-device machine learning inference using PyTorch ExecuTorch. It enables Flutter developers to run optimized ML models on mobile and desktop platforms with a simple, type-safe Dart API. It's a thin wrapper over the pure-Dart core, **executorch_dart** (`packages/executorch_dart/`), which has the same `load`/`forward`/`dispose` API with no Flutter SDK required — see `packages/executorch_dart/README.md` for Dart servers and CLI tools.
 
 **Package Names**: `executorch_flutter` (wrapper), `executorch_dart` (core)
-**Version**: each package's own `pubspec.yaml` (`version:`) is the source of truth; both currently release together
+**Version**: each package's own `pubspec.yaml` (`version:`) is the source of truth; a package is only released when it changed, so the two can differ
 **License**: MIT
 **Platforms**: Android, iOS, macOS, Windows, Linux, Web (`executorch_dart` alone: everything except Web)
 **Flutter Version**: 3.38+ (requires native assets hooks) — not needed at all for `executorch_dart`
 
 ## Current Development Status
 
-- **Status**: `executorch_flutter` is published on pub.dev; `executorch_dart` has been published since 0.6.0. Both release together — CI publishes `executorch_dart` before `executorch_flutter`; see "Version Sources of Truth" below
+- **Status**: `executorch_flutter` is published on pub.dev; `executorch_dart` has been published since 0.6.0. Each is released only when it changed — when both did, CI publishes `executorch_dart` before `executorch_flutter`; see "Version Sources of Truth" below
 - **API**: vision inference via `ExecuTorchModel` (`load`/`forward`/`dispose`) plus experimental
   streaming LLM via `ExecuTorchLLM` (see `packages/executorch_flutter/docs/LLM.md`)
 - **Code Quality**: `flutter analyze` and `dart format --set-exit-if-changed` (both package trees in full, not just `lib/` — CI checks `example/` and `test/` too) must be clean
@@ -355,7 +355,7 @@ Step 3: executorch_flutter repo (two packages — update both)
   **not** assume the suffix is always `.1`; it climbs with every prebuilt re-release of the
   same ExecuTorch version)
 - `packages/executorch_dart/pubspec.yaml` and `packages/executorch_flutter/pubspec.yaml` →
-  `version:` (both packages currently release together at `0.10.0`)
+  `version:` (a package is only released when it changed, so the two can differ)
 
 ## Key APIs
 

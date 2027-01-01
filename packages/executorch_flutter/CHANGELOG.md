@@ -1,3 +1,13 @@
+## 0.10.1
+
+### Fixed
+
+- Web: models exported with dynamic input sizes now run. They failed with error
+  `0x14`, because the WebAssembly runtime lacked ExecuTorch's basic shape
+  operators. Run `setup_web` again to copy the new Wasm files into your app.
+- Example app: YOLO pose keypoints and face boxes now line up with images that
+  aren't square.
+
 ## 0.10.0
 
 ### Changed
