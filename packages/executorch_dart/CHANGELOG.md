@@ -1,7 +1,3 @@
-## 0.10.1
-
-- No changes. Released together with `executorch_flutter` 0.10.1.
-
 ## 0.10.0
 
 ### Changed
