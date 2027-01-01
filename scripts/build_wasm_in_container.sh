@@ -104,7 +104,12 @@ target_sources(executorch_lib PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp)
 # Link to executorch_wasm (the object library with Embind bindings)
 # Also link xnnpack_backend for XNNPACK delegate support
 # This enables running models exported with XNNPACK delegate
-target_link_libraries(executorch_lib PRIVATE executorch_wasm xnnpack_backend)
+# executorch_wasm only links executorch_core, which leaves out the prim ops
+# (sym_size, executorch_prim::*). Models with dynamic input sizes need them, and
+# the full executorch library registers them.
+target_link_libraries(
+  executorch_lib PRIVATE executorch_wasm executorch xnnpack_backend
+)
 
 # Emscripten-specific link options for embeddable library
 target_link_options(
